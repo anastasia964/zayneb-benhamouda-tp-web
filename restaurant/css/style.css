@@ -1,0 +1,219 @@
+/* Couleurs réutilisées dans toute la page */
+:root {
+  --piment: #a8261c;
+  --encre: #173F3D;
+  --creme: #fdf2da; /* même fond que les images des plats */
+  --or: #e0a43a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: system-ui, sans-serif; line-height: 1.6; color: var(--encre); background: #fffaf0; }
+h1, h2, h3, .logo { font-family: Georgia, serif; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); color: var(--piment); margin-bottom: 16px; }
+h2 { font-size: 2rem; text-align: center; margin-bottom: 32px; }
+img { max-width: 100%; display: block; }
+section { padding: 64px 8%; scroll-margin-top: 60px; }
+
+/* En-tête collé en haut */
+header { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 14px 8%; background: var(--encre); }
+header a { color: var(--creme); text-decoration: none; }
+.logo { font-size: 1.4rem; }
+nav { display: flex; gap: 28px; }
+nav a:hover { color: var(--or); }
+#burger { display: none; font-size: 1.6rem; background: none; border: 0; color: var(--creme); cursor: pointer; }
+
+/* Accueil : texte et image côte à côte */
+
+/* Carte des plats en Grid */
+#carte { background: var(--creme); }
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+.plat { padding: 16px; text-align: center; border: 2px solid var(--or); border-radius: 120px 120px 12px 12px; overflow: hidden; transition: transform .3s, border-color .3s; }
+.plat img { width: 100%; transition: transform .4s; }
+.plat:hover { transform: translateY(-8px); border-color: var(--piment); }
+.plat:hover img { transform: scale(1.08) rotate(3deg); }
+.plat strong { display: block; margin-top: 8px; font-size: 1.3rem; color: var(--piment); }
+
+#carte { position: relative; }   /* reference for the decorations */
+
+.deco {
+  position: absolute;
+  width: 12%;                    /* size */
+  pointer-events: none;          /* they never block clicks */
+}
+
+.fleur { top: 0; left: 0; }
+.nuage { bottom: 0; right: 0; width: 17%;}
+
+
+
+#apropos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* deux colonnes */
+  align-items: center;
+  gap: 24px;
+  max-width: 1100px;
+  margin: auto;
+}
+#apropos h2 { text-align: left; font-size: 3rem; margin: 0; }
+#apropos h3 { margin-bottom: 12px; }
+.surtitre { color: #a87416; text-transform: uppercase; }
+
+#apropos img { width: 100%; height: 100%; object-fit: cover; }
+.salle { border-radius: 45% 45% 12px 12px / 55% 55% 12px 12px; }  /* arche */
+.cuisine { border-radius: 16px; / }
+
+.apropos-carte { align-self: stretch; padding: 32px; background: var(--creme); border-radius: 16px; }
+
+.apropos-bande {
+  grid-column: 1 / -1;              /* toute la largeur */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 32px;
+  background: var(--encre);
+  color: var(--creme);
+  border-radius: 16px;
+}
+.apropos-bande .btn { background: transparent; }
+#apropos img { border: 3px solid var(--or); }
+
+
+
+
+/* Formulaire */
+#reservation {
+  background: var(--creme);
+  padding: 40px 20px;
+}
+
+/* Two columns: form on the left, picture on the right */
+.reservation-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: 40px;
+}
+
+#formulaire {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  padding-right: 30px;
+}
+
+#formulaire h2 {
+  text-align: center;
+  margin: 0 0 22px;
+}
+
+#formulaire label {
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+#formulaire input {
+  height: 38px;
+  padding: 0 10px;
+  font: inherit;
+  background: #fff;
+  border: 2px solid var(--encre);
+  border-radius: 8px;
+}
+
+#formulaire input:focus-visible {
+  outline: 3px solid var(--piment);
+  outline-offset: 2px;
+}
+
+#formulaire input.invalide { border-color: var(--piment); }
+
+#formulaire small {
+  display: block;
+  color: var(--piment);
+  min-height: 1.6em;
+}
+
+#formulaire .btn { margin-top: 6px; }
+
+#confirmation { margin-top: 16px; font-weight: bold; }
+
+/* Picture */
+.reservation-visual img {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+
+
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 32px; padding: 40px 8%; background: var(--encre); color: var(--creme); }
+.hero {
+  position: relative;          /* reference point for the button */
+  aspect-ratio: 1672 / 941;    /* same shape as the image */
+  padding: 0;
+  background: url("../images/Bienvenue à La Lanterne Rouge.png") center / cover no-repeat;
+}
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  background: var(--piment);
+  color: #fff;
+  border: 2px solid var(--or);      /* thin gold outline */
+  border-radius: 40px;              /* pill shape */
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;            /* removes the underline */
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(120, 20, 10, 0.35);
+  transition: background 0.3s, transform 0.3s;
+}
+
+.btn:hover {
+  background: #7f1a13;
+  transform: translateY(-2px);
+}
+
+.hero { position: relative; }
+
+.hero .btn {
+  position: absolute;
+  top: 68%;    /* bigger = lower */
+  left: 24%;   /* bigger = more to the right */
+  transform: translateX(-50%);
+}
+
+.hero .btn:hover { transform: translate(-50%, -2px); }
+.btn-carte::after {
+  content: "→";
+  margin-left: 14px;
+  color: var(--or);
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  #burger { display: block; }
+  nav { display: none; width: 100%; flex-direction: column; gap: 12px; padding-top: 12px; }
+  nav.ouvert { display: flex; }
+  .hero .btn { padding: 4px 12px; font-size: 0.75rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+@media (max-width: 700px) {
+  #apropos { grid-template-columns: 1fr; }
+}
+}
+@media (max-width: 700px) {
+  .deco { width: 22%; }
+  .reservation-inner { grid-template-columns: 1fr; }
+  #formulaire { padding-right: 0; border-right: 0; }
+}

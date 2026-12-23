@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Lanterne Rouge, cuisine chinoise</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="#accueil">La Lanterne Rouge</a>
+    <button id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav id="menu">
+      <a href="#accueil">Accueil</a>
+      <a href="#carte">La carte</a>
+      <a href="#apropos">À propos</a>
+      <a href="#reservation">Réservation</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="accueil" class="hero">
+      <a class="btn" href="#reservation">Réserver une table</a>
+    </section>
+
+    <section id="carte">
+      <h2>La carte</h2>
+      <div class="grille">
+        <img class="deco fleur" src="images/deco07.png" alt="">
+        <img class="deco nuage" src="images/deco02.png" alt="">
+        <article class="plat">
+          <img src="images/poisson.png" alt="Poisson au bouillon pimenté et lotus">
+          <h3>Poisson au piment</h3>
+          <p>Filets pochés, lotus et coriandre. Très relevé.</p>
+          <strong>32 DT</strong>
+        </article>
+        <article class="plat">
+          <img src="images/poulet.png" alt="Poulet laqué au sésame et légumes">
+          <h3>Poulet au sésame</h3>
+          <p>Poulet laqué, brocoli et poivrons. Doux.</p>
+          <strong>26 DT</strong>
+        </article>
+        <article class="plat">
+          <img src="images/raviolis.png" alt="Raviolis de crevettes dans un panier vapeur">
+          <h3>Raviolis de crevettes</h3>
+          <p>Six pièces cuites à la vapeur dans le bambou.</p>
+          <strong>18 DT</strong>
+        </article>
+        <article class="plat">
+          <img src="images/nouilles.png" alt="Nouilles sautées aux champignons">
+          <h3>Nouilles sautées</h3>
+          <p>Shiitakés et légumes croquants, sans viande.</p>
+          <strong>22 DT</strong>
+        </article>
+      </div>
+    </section>
+    <section id="apropos">
+      <div class="apropos-texte">
+        
+        <p class="surtitre">✦ Notre histoire ✦</p>
+        <h2>À propos</h2>
+        <h3>Une histoire de saveurs et de partage.</h3>
+        <p>La Lanterne Rouge est une cuisine de quartier inspirée des traditions culinaires chinoises, où chaque plat raconte une histoire.</p>
+      </div>
+      <img class="salle" src="images/Golden Lanterns in a Cherry Blossom Teahouse.png" alt="Salle du restaurant éclairée par des lanternes">
+      <img class="cuisine" src="images/Lantern-Lit Dumpling Kitchen.png" alt="Raviolis pliés à la main">
+      <div class="apropos-carte">
+        <p>◆ Notre cuisine</p>
+        <h3>Fait avec passion.</h3>
+        <p>Des raviolis pliés à la main, des ingrédients soigneusement choisis et des recettes préparées à la commande.</p>
+      </div>
+      <div class="apropos-bande">
+        <div>
+          <h3>Plus qu’un repas, un moment à partager.</h3>
+          <p>Entre amis ou en famille, retrouvez le plaisir des saveurs généreuses.</p>
+        </div>
+        <a class="btn btn-carte" href="#carte">Découvrir notre carte</a>
+      </div>
+    </section>
+
+    <section id="reservation">
+  <div class="reservation-inner">
+
+    <form id="formulaire" novalidate>
+      <h2>Réservation</h2>
+
+      <label for="nom">Nom</label>
+      <input id="nom" type="text" autocomplete="name">
+      <small id="erreur-nom"></small>
+
+      <label for="date">Date</label>
+      <input id="date" type="date">
+      <small id="erreur-date"></small>
+
+      <label for="personnes">Nombre de personnes</label>
+      <input id="personnes" type="number" min="1" max="12">
+      <small id="erreur-personnes"></small>
+
+      <button class="btn" type="submit">Réserver</button>
+      <p id="confirmation" role="status"></p>
+    </form>
+
+    <div class="reservation-visual">
+      <img src="images/Misty Mountain Pagoda in Swirling Clouds.png" alt="" aria-hidden="true">
+    </div>
+
+  </div>
+</section>
+
+  <footer>
+    <div>
+      <h3>Horaires</h3>
+      <p>Mardi à dimanche<br>12h – 15h et 19h – 23h<br>Fermé le lundi</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p>Tunis, Bizerte<br>Téléphone :+216 XX XXX XXX<br>lanterneRouge@gmail.com</p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
