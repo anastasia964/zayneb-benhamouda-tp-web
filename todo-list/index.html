@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon jardin de quêtes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <img class="ile ile1" src="images/float2.png" alt="">
+  <img class="ile ile2" src="images/annafloating.png" alt="">
+  <br>
+  <div class="page">
+    <header class="carte entete">
+      <h1>Mon jardin de quêtes</h1>
+      <p id="date"></p>
+      <img id="avatar" class="avatar" src="images/avatar.svg" alt="Avatar"><!-- A CHANGER : ton avatar, ex : images/avatar.png -->
+    </header>
+
+    <!-- Bienvenue + humeur -->
+    <section class="carte accueil">
+      <div>
+        <h2>Salut <span id="prenom">voyageur</span> !</h2>
+        <form id="formulaire-prenom">
+          <input id="saisie-prenom" type="text" placeholder="Ajoute ton prénom" maxlength="20">
+          <button type="submit">OK</button>
+        </form>
+        <button id="modifier-prenom" hidden>✎ Modifier le prénom</button>
+        <p>Quelles sont tes quêtes pour aujourd’hui ?</p>
+        <p id="message-humeur" class="message"></p>
+      </div>
+      <div>
+        <h3>Comment te sens-tu ?</h3>
+        <div class="humeurs">
+          
+          <button class="humeur" data-humeur="heureux"><img src="images/cathappy.png" alt=""><span>Heureux</span></button>
+          <button class="humeur" data-humeur="normal"><img src="images/bunnynormal.png" alt=""><span>Normal</span></button>
+          <button class="humeur" data-humeur="triste"><img src="images/bearsad.png" alt=""><span>Triste</span></button>
+          <button class="humeur" data-humeur="endormi"><img src="images/catsleepy.png" alt=""><span>Endormi</span></button>
+          <button class="humeur" data-humeur="ennuye"><img src="images/bunnybored.png" alt=""><span>Ennuyé</span></button>
+          <button class="humeur" data-humeur="fache"><img src="images/bearangry.png" alt=""><span>Fâché</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistiques -->
+    <section class="stats">
+      <div class="carte stat"><span>Quêtes au total</span><strong id="stat-total">0</strong></div>
+      <div class="carte stat"><span>Terminées</span><strong id="stat-faites">0</strong></div>
+      <div class="carte stat"><span>Restantes</span><strong id="compteur">0</strong></div>
+    </section>
+
+    <div class="bas">
+      <!-- Liste des tâches -->
+      <section class="carte taches">
+        <h2>Mes quêtes</h2>
+        <form id="formulaire">
+          <input id="saisie" type="text" placeholder="Nouvelle quête…" autocomplete="off">
+          <select id="priorite" aria-label="Priorité">
+            <option value="haute">Haute</option>
+            <option value="normale" selected>Normale</option>
+            <option value="basse">Basse</option>
+          </select>
+          <button type="submit">Ajouter</button>
+        </form>
+        <p id="erreur" role="alert"></p>
+
+        <div class="progression">
+          <div class="barre"><div id="progres"></div></div>
+          <span id="pourcentage">0 %</span>
+        </div>
+
+        <div class="filtres">
+          <button class="filtre actif" data-filtre="toutes">Toutes</button>
+          <button class="filtre" data-filtre="actives">Actives</button>
+          <button class="filtre" data-filtre="terminees">Terminées</button>
+        </div>
+        <ul id="liste"></ul>
+      </section>
+
+      <!-- Colonne de droite -->
+      <aside>
+        <section class="carte">
+          <h2>Parchemin de notes</h2>
+          <textarea id="notes" rows="6" placeholder="Idées, rappels…"></textarea>
+        </section>
+        <section class="carte conseil">
+          <h2>Conseil du jour</h2>
+          <p id="conseil"></p>
+        </section>
+      </aside>
+    </div>
+  </div>
+  <br><br><br><br><br><br><br>
+  <script src="js/script.js"></script>
+</body>
+</html>
