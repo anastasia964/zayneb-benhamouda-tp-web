@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le Chaudron des unités, convertisseur</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <img class="ile ile1" src="images/ile1.png" alt="">
+  <img class="ile ile2" src="images/ile2.png" alt="">
+
+  <main>
+    <img class="cristal" src="images/cristal.svg" alt="">
+    <h1>Le Chaudron des unités</h1>
+    <p class="sous-titre">✦ Verse une valeur, la magie fait le reste ✦</p>
+
+    <!-- Les catégories (le JS gère le clic) -->
+    <div class="onglets">
+      <button class="onglet actif" data-cat="longueur">📏 Longueur</button>
+      <button class="onglet" data-cat="masse">⚖️ Masse</button>
+      <button class="onglet" data-cat="temperature">🌡️ Température</button>
+      <button class="onglet" data-cat="devises">💰 Devises</button>
+    </div>
+
+    <form id="formulaire" novalidate>
+      <label for="valeur">Valeur à convertir</label>
+      <input id="valeur" type="text" inputmode="decimal" placeholder="Ex : 12,5" autocomplete="off">
+
+      <div class="unites">
+        <div>
+          <label for="depart">De</label>
+          <select id="depart"></select>
+        </div>
+        <button type="button" id="inverser" aria-label="Inverser les unités">⇄</button>
+        <div>
+          <label for="arrivee">Vers</label>
+          <select id="arrivee"></select>
+        </div>
+      </div>
+    </form>
+
+    <p id="erreur" role="alert"></p>
+
+    <!-- L'orbe magique qui affiche le résultat -->
+    <div class="orbe">
+      <small id="phrase">Ta valeur apparaîtra ici</small>
+      <strong id="resultat">✦</strong>
+      <small id="unite-resultat"></small>
+    </div>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>
