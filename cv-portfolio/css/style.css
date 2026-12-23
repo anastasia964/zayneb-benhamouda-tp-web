@@ -1,0 +1,98 @@
+/* ===== Couleurs : mode sombre par défaut (nuit) ===== */
+:root {
+  --fond: #1a1d48;
+  --carte: rgba(36, 33, 88, 0.88);
+  --texte: #f3eefc;
+  --titre: #f2c879;      /* or */
+  --accent: #8fd9c1;     /* menthe */
+  --bouton: #f2c879;
+  --texte-bouton: #2b2a55;
+  --hero: url("../images/Moonlit Floating Isles Village.png");
+}
+/* Mode clair (jour) : la classe "clair" est ajoutée sur <body> par le JS */
+body.clair {
+  --fond: #ece7fb;
+  --carte: rgba(255, 255, 255, 0.88);
+  --texte: #2b2a55;
+  --titre: #4b3fa8;
+  --accent: #2f8f78;
+  --bouton: #4b3fa8;
+  --texte-bouton: #fff;
+  --hero: url("../images/Dreamy Floating Islands at Dawn.png");
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: system-ui, sans-serif; line-height: 1.6; background: var(--fond); color: var(--texte); transition: background .4s, color .4s; }
+h1, h2, h3, .logo { font-family: Georgia, serif; line-height: 1.2; color: var(--titre); }
+h2 { font-size: 2rem; text-align: center; margin-bottom: 32px; }
+img { max-width: 100%; display: block; }
+section { padding: 72px 8%; scroll-margin-top: 70px; }
+.centre { text-align: center; margin-bottom: 24px; }
+
+/* ===== En-tête ===== */
+header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 6%; background: var(--carte); border-bottom: 2px solid var(--titre); backdrop-filter: blur(6px); }
+.logo { text-decoration: none; font-size: 1.3rem; white-space: nowrap; }
+nav { display: flex; gap: 22px; }
+nav a { color: var(--texte); text-decoration: none; }
+nav a:hover { color: var(--accent); }
+#theme { background: none; border: 2px solid var(--titre); border-radius: 20px; padding: 4px 12px; font-size: 1.1rem; cursor: pointer; }
+
+/* ===== Accueil ===== */
+.hero { position: relative; min-height: 90vh; display: flex; align-items: center; justify-content: center; background: var(--hero) center / cover no-repeat; overflow: hidden; }
+.carte-hero { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 40px; max-width: 950px; padding: 40px; background: var(--carte); border: 3px solid var(--titre); border-radius: 28px; }
+.hero-texte { flex: 1 1 320px; }
+.hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.hero h2 { text-align: left; font-size: 1.2rem; color: var(--accent); margin: 8px 0 16px; }
+.surtitre { color: var(--accent); margin-bottom: 8px; }
+figure { transform: rotate(3deg); padding: 10px 10px 14px; background: var(--carte); border: 2px solid var(--titre); border-radius: 16px; text-align: center; }
+figure img { width: 220px; border-radius: 10px; }
+figcaption { margin-top: 8px; font-size: .9rem; }
+.ile { position: absolute; width: 180px;  animation: flotte 6s ease-in-out infinite; }
+.ile1 { top: 14%; left: 1.7%; width: 270px; }
+.ile2 { bottom: 8%; right: 4%; width: 130px; animation-delay: 2s; opacity: .9;}
+@keyframes flotte { 50% { transform: translateY(-16px); } }
+
+.btn { display: inline-block; margin: 8px 8px 0 0; padding: 12px 26px; background: var(--bouton); color: var(--texte-bouton); border: 2px solid var(--bouton); border-radius: 30px; font: inherit; font-weight: bold; text-decoration: none; cursor: pointer; transition: transform .3s; }
+.btn:hover { transform: translateY(-3px); }
+.btn-vide { background: transparent; color: var(--texte); border-color: var(--titre); }
+
+/* ===== Formation et expériences ===== */
+.liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 900px; margin: auto; }
+.bloc { padding: 24px; background: var(--carte); border: 2px solid var(--titre); border-radius: 20px 20px 20px 4px; }
+.date { color: var(--accent); font-size: .9rem; margin: 4px 0 8px; }
+
+/* ===== Compétences ===== */
+.competences { max-width: 650px; margin: auto; }
+.competence { margin-bottom: 20px; }
+.barre { height: 14px; margin-top: 6px; background: var(--carte); border: 2px solid var(--titre); border-radius: 10px; overflow: hidden; }
+.rempli { width: 0; height: 100%; background: linear-gradient(90deg, var(--accent), var(--titre)); transition: width 1.2s ease-out; }
+
+/* ===== Projets ===== */
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; max-width: 1000px; margin: auto; }
+.projet { padding: 14px; background: var(--carte); border: 2px solid var(--titre); border-radius: 100px 100px 16px 16px; text-align: center; transition: transform .3s; }
+.projet:hover { transform: translateY(-8px); }
+.projet img { width: 100%; border-radius: 80px 80px 8px 8px; margin-bottom: 12px; }
+
+/* ===== Contact ===== */
+form { display: flex; flex-direction: column; max-width: 480px; margin: auto; padding: 28px; background: var(--carte); border: 2px solid var(--titre); border-radius: 20px; }
+input, textarea { padding: 10px; font: inherit; color: var(--texte); background: transparent; border: 2px solid var(--accent); border-radius: 8px; }
+input.invalide, textarea.invalide { border-color: #e5484d; }
+small { color: #ff8a8f; min-height: 1.6em; }
+#confirmation { margin-top: 12px; font-weight: bold; color: var(--accent); }
+
+footer { padding: 24px; text-align: center; border-top: 2px solid var(--titre); }
+
+/* Bouton retour en haut : caché tant qu'on n'a pas défilé */
+#haut { position: fixed; right: 20px; bottom: 20px; width: 46px; height: 46px; display: none; background: var(--bouton); color: var(--texte-bouton); border: 0; border-radius: 50%; font-size: 1.4rem; cursor: pointer; }
+#haut.visible { display: block; }
+
+/* ===== Mobile ===== */
+@media (max-width: 700px) {
+  header { flex-wrap: wrap; }
+  nav { order: 3; width: 100%; overflow-x: auto; gap: 16px; padding-bottom: 4px; } /* menu défilable */
+  nav a { white-space: nowrap; }
+  .carte-hero { padding: 24px; }
+  .ile { width: 90px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
