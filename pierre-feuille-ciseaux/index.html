@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pierre · Feuille · Ciseaux</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <h1>Pierre · Feuille · Ciseaux</h1>
+    <p class="sous-titre">Le premier à 5 points gagne la partie !</p>
+
+    <div class="modes">
+      <button class="mode actif" data-mode="ordi">🤖 Contre l’ordinateur</button>
+      <button class="mode" data-mode="deux">👫 À deux joueurs</button>
+    </div>
+
+    <div class="terrain">
+      <!-- Joueur 1 : à gauche -->
+      <section class="joueur j1" id="panneau1">
+        <h2>Joueur 1</h2>
+        <p class="score"><span id="score1">0</span> / 5</p>
+        <div class="choix">
+          <button data-joueur="1" data-choix="pierre"><img src="images/rock1.png" alt=""><span>Pierre</span></button>
+          <button data-joueur="1" data-choix="feuille"><img src="images/paper.png" alt=""><span>Feuille</span></button>
+          <button data-joueur="1" data-choix="ciseaux"><img src="images/scisor.png" alt=""><span>Ciseaux</span></button>
+        </div>
+      </section>
+
+      <!-- Arène au centre -->
+      <section class="centre">
+        <p id="message"></p>
+        <div class="arene">
+          <figure><img id="carte1" src="images/inconnu.svg" alt="Choix du joueur 1"><figcaption id="nom1">Joueur 1</figcaption></figure>
+          <span class="vs">VS</span>
+          <figure><img id="carte2" src="images/inconnu.svg" alt="Choix du joueur 2"><figcaption id="nom2">Ordinateur</figcaption></figure>
+        </div>
+        <p id="resultat"></p>
+        <button id="rejouer">↻ Rejouer / Réinitialiser</button>
+        <h3>Historique</h3>
+        <ul id="historique"></ul>
+      </section>
+
+      <!-- Joueur 2 / Ordinateur : à droite -->
+      <section class="joueur j2" id="panneau2">
+        <h2 id="titre2">Ordinateur</h2>
+        <p class="score"><span id="score2">0</span> / 5</p>
+        <div class="choix">
+          <button data-joueur="2" data-choix="pierre"><img src="images/rock1.png" alt=""><span>Pierre</span></button>
+          <button data-joueur="2" data-choix="feuille"><img src="images/paper.png" alt=""><span>Feuille</span></button>
+          <button data-joueur="2" data-choix="ciseaux"><img src="images/scisor.png" alt=""><span>Ciseaux</span></button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>
